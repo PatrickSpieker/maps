@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Mapbox GL JS Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet" />
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
+    <style>
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+        .overlay {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 16px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            z-index: 1;
+            max-width: 280px;
+        }
+        .overlay h1 { margin: 0 0 6px; font-size: 16px; }
+        .overlay p { margin: 0; font-size: 13px; color: #444; }
+        .token-warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 16px;
+            margin: 20px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="overlay">
+        <h1>Mapbox GL JS</h1>
+        <p>Click and drag to pan. Scroll to zoom. Right-click drag to rotate.</p>
+    </div>
+    <script>
+        // Replace with your own token from https://account.mapbox.com/access-tokens/
+        const MAPBOX_TOKEN = 'YOUR_MAPBOX_TOKEN_HERE';
+
+        if (MAPBOX_TOKEN === 'YOUR_MAPBOX_TOKEN_HERE') {
+            document.getElementById('map').innerHTML =
+                '<div class="token-warning">' +
+                '<strong>Add your Mapbox token</strong><br />' +
+                'Edit <code>index.html</code> and replace <code>YOUR_MAPBOX_TOKEN_HERE</code> ' +
+                'with a token from <a href="https://account.mapbox.com/access-tokens/" target="_blank">account.mapbox.com</a>.' +
+                '</div>';
+        } else {
+            mapboxgl.accessToken = MAPBOX_TOKEN;
+
+            const map = new mapboxgl.Map({
+                container: 'map',
+                style: 'mapbox://styles/mapbox/streets-v12',
+                center: [-122.4194, 37.7749],
+                zoom: 12,
+                pitch: 45,
+                bearing: -17
+            });
+
+            map.addControl(new mapboxgl.NavigationControl());
+            map.addControl(new mapboxgl.FullscreenControl());
+
+            new mapboxgl.Marker({ color: '#e74c3c' })
+                .setLngLat([-122.4194, 37.7749])
+                .setPopup(new mapboxgl.Popup().setHTML('<strong>San Francisco</strong>'))
+                .addTo(map);
+        }
+    </script>
+</body>
+</html>
