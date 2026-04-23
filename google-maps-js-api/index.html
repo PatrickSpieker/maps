@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Google Maps JS API Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; }
+    #map { height: 100%; width: 100%; }
+    #banner {
+      position: absolute; top: 12px; left: 12px; z-index: 5;
+      background: rgba(255,255,255,0.95); padding: 10px 14px;
+      border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      max-width: 320px; font-size: 13px;
+    }
+    #banner strong { display: block; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div id="banner">
+    <strong>Google Maps JS API Demo</strong>
+    Click anywhere on the map to drop a marker.
+  </div>
+  <div id="map"></div>
+
+  <script>
+    function initMap() {
+      const center = { lat: 37.7749, lng: -122.4194 };
+      const map = new google.maps.Map(document.getElementById("map"), {
+        center,
+        zoom: 12,
+        mapTypeControl: true,
+        streetViewControl: true,
+      });
+
+      new google.maps.Marker({
+        position: center,
+        map,
+        title: "San Francisco",
+      });
+
+      map.addListener("click", (e) => {
+        new google.maps.Marker({
+          position: e.latLng,
+          map,
+          animation: google.maps.Animation.DROP,
+        });
+      });
+    }
+    window.initMap = initMap;
+  </script>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const key = params.get("key") || "YOUR_API_KEY";
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${key}&callback=initMap&v=weekly`;
+    s.async = true;
+    document.head.appendChild(s);
+  </script>
+</body>
+</html>
