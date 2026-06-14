@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MapLibre GL JS Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+  />
+  <style>
+    body { margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+    #panel {
+      position: absolute; top: 12px; left: 12px; z-index: 1;
+      background: rgba(255,255,255,0.95); padding: 10px 14px;
+      border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      font-size: 14px; max-width: 280px;
+    }
+    #panel h1 { margin: 0 0 6px; font-size: 15px; }
+    #panel p { margin: 0; color: #444; }
+    button {
+      margin-top: 8px; padding: 4px 10px; font-size: 13px;
+      border: 1px solid #ccc; background: #f7f7f7; border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background: #eee; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h1>MapLibre GL JS</h1>
+    <p>Vector tiles, GPU rendering, style-as-JSON. Click the map to drop a marker.</p>
+    <button id="fly">Fly to Tokyo</button>
+  </div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [-122.4194, 37.7749],
+      zoom: 11,
+    });
+
+    map.addControl(new maplibregl.NavigationControl(), 'top-right');
+    map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
+
+    map.on('click', (e) => {
+      new maplibregl.Marker()
+        .setLngLat(e.lngLat)
+        .setPopup(
+          new maplibregl.Popup().setHTML(
+            `<strong>Dropped pin</strong><br>${e.lngLat.lng.toFixed(4)}, ${e.lngLat.lat.toFixed(4)}`
+          )
+        )
+        .addTo(map);
+    });
+
+    document.getElementById('fly').addEventListener('click', () => {
+      map.flyTo({ center: [139.6917, 35.6895], zoom: 11, speed: 1.2 });
+    });
+  </script>
+</body>
+</html>
